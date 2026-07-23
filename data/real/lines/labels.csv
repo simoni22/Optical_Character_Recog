@@ -56,20 +56,20 @@ lines_mom_Screenshot 2026-07-23 at 22.23.20.png,lines_mom,train,Dear,0
 lines_mom_Screenshot 2026-07-23 at 22.23.33.png,lines_mom,train,mom,0
 lines_mom_Screenshot 2026-07-23 at 22.23.49.png,lines_mom,train,you do,0
 lines_mom_Screenshot 2026-07-23 at 22.23.57.png,lines_mom,train,not suck,0
-sharks_page_line01.png,sharks_page,train,,0
-sharks_page_line02.png,sharks_page,train,,0
-sharks_page_line03.png,sharks_page,train,Sharks have lots of teeth.,0
-sharks_page_line04.png,sharks_page,train,Sharks have lots of teeth,0
-sharks_page_line05.png,sharks_page,train,They swim fast!,0
-sharks_page_line06.png,sharks_page,train,They swim fast!,0
-sharks_page_line07.png,sharks_page,val,Can sharks smell?,0
-sharks_page_line08.png,sharks_page,train,Can sharks smell?,0
-sharks_page_line09.png,sharks_page,train,"Yes, they can!",0
-sharks_page_line10.png,sharks_page,val,"Yes, they can!",0
-sharks_page_line11.png,sharks_page,train,I love sharks.,0
-sharks_page_line12.png,sharks_page,train,I love sharks.,0
-sharks_page_line13.png,sharks_page,train,,0
-sharks_page_line14.png,sharks_page,train,,0
+sharks_page_line01.png,sharks_page,excluded,,0
+sharks_page_line02.png,sharks_page,excluded,,0
+sharks_page_line03.png,sharks_page,excluded,Sharks have lots of teeth.,0
+sharks_page_line04.png,sharks_page,excluded,Sharks have lots of teeth,0
+sharks_page_line05.png,sharks_page,excluded,They swim fast!,0
+sharks_page_line06.png,sharks_page,excluded,They swim fast!,0
+sharks_page_line07.png,sharks_page,excluded,Can sharks smell?,0
+sharks_page_line08.png,sharks_page,excluded,Can sharks smell?,0
+sharks_page_line09.png,sharks_page,excluded,"Yes, they can!",0
+sharks_page_line10.png,sharks_page,excluded,"Yes, they can!",0
+sharks_page_line11.png,sharks_page,excluded,I love sharks.,0
+sharks_page_line12.png,sharks_page,excluded,I love sharks.,0
+sharks_page_line13.png,sharks_page,excluded,,0
+sharks_page_line14.png,sharks_page,excluded,,0
 test_pic_line01.png,test_pic,test,I used,0
 test_pic_line02.png,test_pic,test,my memory,0
 test_pic_line03.png,test_pic,test,to sort the,0
