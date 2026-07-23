@@ -4,7 +4,7 @@ model:
   name: base
   checkpoints:
     base: microsoft/trocr-base-handwritten
-    finetuned: experiments/childtune-v3/best  # submission model (see docs/model_comparison.md)
+    finetuned: experiments/finetuned/best  # our fine-tuned model
   device: auto        # auto | mps | cpu
   num_beams: 4        # beam-search width at decode time; 1 = greedy
   max_new_tokens: 64  # per text line

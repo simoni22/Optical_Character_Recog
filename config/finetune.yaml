@@ -1,6 +1,5 @@
-# Name for the NEXT training run. Never reuse "childtune-v3" - that is the
-# registered submission model and would be overwritten.
-run_name: childtune-v6
+# Name for the training run; checkpoints are written to experiments/<run_name>/.
+run_name: finetuned
 seed: 42
 data:
   labels_csv: data/real/lines/labels.csv

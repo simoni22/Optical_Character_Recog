@@ -26,7 +26,7 @@ photo ─► [1] Preprocessing (OpenCV) ─► [2] Line segmentation ─► [3] 
    vision-transformer model. Two checkpoints are configured:
    - `base` — pretrained `microsoft/trocr-base-handwritten` (adult English handwriting)
    - `finetuned` — **our model**: base fine-tuned on real children's handwriting
-     (lives in `experiments/childtune-v3/best/`)
+     (lives in `experiments/finetuned/best/`)
 
 ### Results
 
@@ -53,7 +53,7 @@ python3 -m venv .venv
 The first run downloads the pretrained base model (~1.3 GB) from Hugging Face;
 after that everything works offline.
 
-> **Note:** the fine-tuned model (`experiments/childtune-v3/best/`, ~1.2 GB) is included
+> **Note:** the fine-tuned model (`experiments/finetuned/best/`, ~1.2 GB) is included
 > in the submission archive but is git-ignored. If you cloned this repo without it, use
 > `--model base`, or recreate it with the training workflow below.
 
@@ -131,6 +131,6 @@ src/
 scripts/         predict.py, app.py, evaluate.py, prepare_data.py, train.py,
                  make_test_samples.py (renders the data/samples set)
 data/samples/    rendered example images + ground truths (demo/evaluation)
-experiments/     fine-tuned model checkpoint (childtune-v3/best)
+experiments/     fine-tuned model checkpoint (finetuned/best)
 tests/           unit tests
 ```
