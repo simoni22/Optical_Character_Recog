@@ -1,0 +1,39 @@
+file,source,split,text,needs_review
+649567e9a0ba5_0mi3iodtgu5a1__700_line01.png,649567e9a0ba5_0mi3iodtgu5a1__700,test,,0
+649567e9a0ba5_0mi3iodtgu5a1__700_line02.png,649567e9a0ba5_0mi3iodtgu5a1__700,test,,0
+649567e9a0ba5_0mi3iodtgu5a1__700_line03.png,649567e9a0ba5_0mi3iodtgu5a1__700,test,,0
+649567e9a0ba5_0mi3iodtgu5a1__700_line04.png,649567e9a0ba5_0mi3iodtgu5a1__700,test,,0
+649567e9a0ba5_0mi3iodtgu5a1__700_line05.png,649567e9a0ba5_0mi3iodtgu5a1__700,test,,0
+649567e9a0ba5_0mi3iodtgu5a1__700_line06.png,649567e9a0ba5_0mi3iodtgu5a1__700,test,,0
+649567e9a0ba5_0mi3iodtgu5a1__700_line07.png,649567e9a0ba5_0mi3iodtgu5a1__700,test,,0
+RestoredChildrensHandwriting-1_line01.png,RestoredChildrensHandwriting-1,train,,0
+RestoredChildrensHandwriting-1_line02.png,RestoredChildrensHandwriting-1,train,,0
+RestoredChildrensHandwriting-1_line03.png,RestoredChildrensHandwriting-1,train,,0
+RestoredChildrensHandwriting-1_line04.png,RestoredChildrensHandwriting-1,train,,0
+RestoredChildrensHandwriting-1_line05.png,RestoredChildrensHandwriting-1,train,I can not,0
+RestoredChildrensHandwriting-1_line06.png,RestoredChildrensHandwriting-1,train,come out,0
+RestoredChildrensHandwriting-1_line07.png,RestoredChildrensHandwriting-1,train,side for reases,0
+RestoredChildrensHandwriting-1_line08.png,RestoredChildrensHandwriting-1,train,reases.,0
+RestoredChildrensHandwriting-1_line09.png,RestoredChildrensHandwriting-1,train,,0
+RestoredChildrensHandwriting-1_line10.png,RestoredChildrensHandwriting-1,train,,0
+RestoredChildrensHandwriting-1_line11.png,RestoredChildrensHandwriting-1,train,harts,0
+RestoredChildrensHandwriting-1_line12.png,RestoredChildrensHandwriting-1,train,,0
+RestoredChildrensHandwriting-1_line13.png,RestoredChildrensHandwriting-1,train,by Susan Heidik,0
+Screenshot 2026-07-23 at 21.19.11_line01.png,Screenshot 2026-07-23 at 21.19.11,train,The quick brown fox jumps over the Lazy dog.,0
+Screenshot 2026-07-23 at 21.19.21_line01.png,Screenshot 2026-07-23 at 21.19.21,train,My favorite color is blue.,0
+Screenshot 2026-07-23 at 21.19.49_line01.png,Screenshot 2026-07-23 at 21.19.49,train,Today I went to school with a big smile.,0
+Screenshot 2026-07-23 at 21.19.58_line01.png,Screenshot 2026-07-23 at 21.19.58,val,I like reading books before bed time.,0
+Screenshot 2026-07-23 at 21.20.04_line01.png,Screenshot 2026-07-23 at 21.20.04,train,We played soccer after lunch.,0
+Screenshot 2026-07-23 at 21.20.11_line01.png,Screenshot 2026-07-23 at 21.20.11,train,The cat slept on the soft pillow.,0
+Screenshot 2026-07-23 at 21.20.16_line01.png,Screenshot 2026-07-23 at 21.20.16,train,Please close the window before you leave,0
+Screenshot 2026-07-23 at 21.20.21_line01.png,Screenshot 2026-07-23 at 21.20.21,test,I ate an apple and a banana.,0
+Screenshot 2026-07-23 at 21.20.29_line01.png,Screenshot 2026-07-23 at 21.20.29,train,it is raining outside.,0
+Screenshot 2026-07-23 at 21.20.33_line01.png,Screenshot 2026-07-23 at 21.20.33,train,my teacher gave us a fun project,0
+Screenshot 2026-07-23 at 21.20.37_line01.png,Screenshot 2026-07-23 at 21.20.37,val,every bird has its own beautiful song,0
+Screenshot 2026-07-23 at 21.20.42_line01.png,Screenshot 2026-07-23 at 21.20.42,train,my name is michel.,0
+Screenshot 2026-07-23 at 21.20.46_line01.png,Screenshot 2026-07-23 at 21.20.46,train,I can count from one to one hundred.,0
+Screenshot 2026-07-23 at 21.20.51_line01.png,Screenshot 2026-07-23 at 21.20.51,train,we visited the park on Saturday.,0
+test_pic_line01.png,test_pic,test,I used,0
+test_pic_line02.png,test_pic,test,my memory,0
+test_pic_line03.png,test_pic,test,to sort the,0
+test_pic_line04.png,test_pic,test,animals.,0
