@@ -56,6 +56,17 @@ def find_source_images(real_dir: Path) -> list[Path]:
     )
 
 
+def find_manual_line_dirs(real_dir: Path) -> list[Path]:
+    """Subdirectories of data/real/ (except lines/) hold manually cropped
+    single-line images: each file is taken as one text line verbatim — no
+    segmentation. They default to the train split (they exist because someone
+    deliberately cropped them for training)."""
+    return sorted(
+        p for p in real_dir.iterdir()
+        if p.is_dir() and p.name != "lines"
+    )
+
+
 def extract_lines(image_path: Path, out_dir: Path, config: dict[str, Any]) -> list[Path]:
     """Segment one picture into line crops saved as <stem>_line<NN>.png."""
     image = cv2.imread(str(image_path))
@@ -116,6 +127,26 @@ def prepare(real_dir: Path, config: dict[str, Any], recognizer=None) -> list[Lab
     existing = load_labels(csv_path)
 
     rows: list[LabeledLine] = []
+
+    for line_dir in find_manual_line_dirs(real_dir):
+        lines_dir.mkdir(parents=True, exist_ok=True)
+        for image_path in sorted(line_dir.iterdir()):
+            if image_path.suffix.lower() not in IMAGE_SUFFIXES:
+                continue
+            crop_name = f"{line_dir.name}_{image_path.stem}.png"
+            crop_path = lines_dir / crop_name
+            image = cv2.imread(str(image_path))
+            if image is None:
+                continue
+            cv2.imwrite(str(crop_path), preprocess(image, config))
+            if crop_name in existing:
+                rows.append(existing[crop_name])
+                continue
+            draft = ""
+            if recognizer is not None:
+                draft = recognizer.recognize([cv2.imread(str(crop_path), cv2.IMREAD_GRAYSCALE)])[0]
+            rows.append(LabeledLine(crop_name, line_dir.name, "train", draft, 1))
+
     for image_path in find_source_images(real_dir):
         crop_paths = extract_lines(image_path, lines_dir, config)
         texts = sidecar_texts(image_path, len(crop_paths))
