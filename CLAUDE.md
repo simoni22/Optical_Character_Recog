@@ -46,12 +46,14 @@ We deliberately do not hard-code a "must beat X%" target yet — children's hand
 5. Key decisions to settle in Session 1
 These gate everything downstream. Bring them to the humans early. Track status here as they're resolved. (Language is already fixed — English — so it is not among these.)
 
+All five were settled on 2026-07-23 (full rationale in docs/decisions.md). Headline: major scope pivot — phase 1 is inference-only with a pretrained model, no training. The system must work immediately; fine-tuning on child-like data is deferred to phase 2.
+
 #	Decision	Options / recommendation	Status
-D1	Recognition granularity	(a) Isolated-character classification — simpler, and English character sets (EMNIST / NIST) are readily available; or (b) Word/line-level sequence recognition — matches the project vision (map image → string) and is very feasible in English via IAM. Recommendation: aim for (b) as the real target, optionally using a character-level (a) milestone as an early stepping stone.	☐ Open
-D2	Deep-learning framework	PyTorch recommended (most HTR reference code and TrOCR live here). Keras/TF is acceptable, especially for the character-classification path. Pick one and commit.	☐ Open
-D3	Baseline model architecture	CRNN + CTC recommended as the baseline (see §6.2) — it is the "feature-extraction network + sequence-decoding network" combo described in the spec, trains from scratch on modest data, and iterates fast. TrOCR fine-tuning is the ambitious stretch (see §6.3).	☐ Open
-D4	Data strategy	Which English datasets, how much synthetic generation, and whether to warm-start on adult data (IAM) and fine-tune on children's data — a known win (see §7).	☐ Open
-D5	Compute	Local GPU? Cloud (Colab/Kaggle free tiers, or a paid instance)? Training HTR models needs a GPU for reasonable iteration speed.	☐ Open
+D1	Recognition granularity	(a) Isolated-character classification — simpler, and English character sets (EMNIST / NIST) are readily available; or (b) Word/line-level sequence recognition — matches the project vision (map image → string) and is very feasible in English via IAM. Recommendation: aim for (b) as the real target, optionally using a character-level (a) milestone as an early stepping stone.	☑ Decided: word/line-level sequence recognition (b). The pipeline segments pages into lines; the model reads whole lines.
+D2	Deep-learning framework	PyTorch recommended (most HTR reference code and TrOCR live here). Keras/TF is acceptable, especially for the character-classification path. Pick one and commit.	☑ Decided: PyTorch (via Hugging Face transformers), MPS on Apple Silicon.
+D3	Baseline model architecture	CRNN + CTC recommended as the baseline (see §6.2) — it is the "feature-extraction network + sequence-decoding network" combo described in the spec, trains from scratch on modest data, and iterates fast. TrOCR fine-tuning is the ambitious stretch (see §6.3).	☑ Decided (pivot): pretrained microsoft/trocr-base-handwritten, inference-only, no training; config toggle to trocr-large. CRNN-from-scratch dropped; fine-tuning deferred to phase 2.
+D4	Data strategy	Which English datasets, how much synthetic generation, and whether to warm-start on adult data (IAM) and fine-tune on children's data — a known win (see §7).	☑ Decided: no training data needed in phase 1. Evaluation via own labeled photos (scripts/evaluate.py) + rendered sanity samples (scripts/make_test_samples.py).
+D5	Compute	Local GPU? Cloud (Colab/Kaggle free tiers, or a paid instance)? Training HTR models needs a GPU for reasonable iteration speed.	☑ Decided: local Apple Silicon Mac (MPS/CPU), inference-only. GPU (e.g. Colab) only needed if phase-2 fine-tuning happens.
 6. Recommended technical approach
 This section is a starting proposal, not a mandate. Refine with the humans.
 
