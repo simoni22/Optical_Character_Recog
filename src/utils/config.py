@@ -16,10 +16,16 @@ def load_config(path: str | Path | None = None) -> dict[str, Any]:
 
 
 def resolve_checkpoint(config: dict[str, Any], name: str | None = None) -> str:
-    """Map a model short name ("base"/"large") to its Hugging Face checkpoint id."""
+    """Map a model short name (e.g. "base", "large", "finetuned") to a Hugging Face
+    checkpoint id or a local checkpoint directory (relative paths resolve against
+    the repo root)."""
     model_cfg = config["model"]
     name = name or model_cfg["name"]
     checkpoints = model_cfg["checkpoints"]
     if name not in checkpoints:
         raise ValueError(f"Unknown model name {name!r}; expected one of {sorted(checkpoints)}")
-    return checkpoints[name]
+    checkpoint = checkpoints[name]
+    local = Path(checkpoint) if Path(checkpoint).is_absolute() else REPO_ROOT / checkpoint
+    if local.is_dir():
+        return str(local)
+    return checkpoint
