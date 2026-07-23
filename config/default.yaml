@@ -4,7 +4,7 @@ model:
   name: base
   checkpoints:
     base: microsoft/trocr-base-handwritten
-    finetuned: experiments/childtune-v3/best  # local path, resolved against repo root
+    finetuned: experiments/childtune-v4/best  # local path, resolved against repo root
   device: auto        # auto | mps | cpu
   num_beams: 4        # beam-search width at decode time; 1 = greedy
   max_new_tokens: 64  # per text line

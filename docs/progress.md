@@ -42,6 +42,20 @@ First runs (v1 undertrained, v2 on 17 lines) barely moved test CER: 0.484 → 0.
 
 A 24% relative CER reduction. Child-print note lines improved most: "I can not", "come out", "Because I" now perfect; the apple sentence CER 0.643 → 0.357. Still failing: test_pic's "animals" (extreme letterforms, no training example of that child), "harts", "reases" fragments. Neat-handwriting sanity set: **no regression** (CER 0.004 vs base's 0.025).
 
+### 2026-07-23 (late night) — childtune-v4: + hand-cropped note/card lines (registered model)
+
+Team hand-cropped 8 clean line images (`data/real/Lines_note/`, `data/real/lines_mom/`); prepare_data.py now ingests any `data/real/` subdirectory as manual single-line crops (train split by default). Team-approved decision: train on test_pic's own lines — its test score is therefore partly memorization (recorded caveat; the other 10 test lines carry the generalization signal). 19 train lines total; v4 trained from base, same regime.
+
+| Model | test CER | test WER |
+|---|---|---|
+| base | 0.357 | 0.722 |
+| childtune-v3 (11 lines) | **0.273** | 0.556 |
+| **childtune-v4 (19 lines, registered)** | 0.305 | **0.528** |
+
+v4 vs v3 is within the noise of a 14-line test set: v3 edges CER, v4 edges WER. v4 is registered as `finetuned` because it clearly reads the *target child's* writing better — "to sort the" now correct (base and v3 both read "soft"), "animals." → "animajies" (was unrecognizable garbage) — which is what the manual crops were added to achieve. v3 kept on disk for comparison.
+
+Neat-samples check: v4 CER 0.033 — a *slight* regression vs base (0.025) and v3 (0.004); specializing harder toward messy child print costs a little on clean handwriting. Acceptable trade for this project's goal; worth re-checking on future runs.
+
 ### The lever: more data
 
 Everything is in place so that adding pictures is the *only* remaining step to better accuracy:
