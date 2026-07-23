@@ -3,7 +3,7 @@
 Offline OCR for children's English handwriting. Give it a photo of handwritten
 text and it returns the written words as digital text.
 
-**Team:** Guy Ratzin & Shon Simoni
+**Team:** Guy Ratzin & Sean Simoni
 
 ## How it works
 
