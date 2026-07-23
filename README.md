@@ -50,6 +50,18 @@ afterwards it runs offline.
 ./.venv/bin/python scripts/evaluate.py data/samples/ --model finetuned
 ```
 
+## Test data
+
+Sample images to try the system on are included:
+
+- **`data/real/`** — real children's handwriting (single-line sentence photos).
+- **`data/samples/`** — rendered example images, each with a matching `.txt` ground
+  truth, used by the evaluation script.
+
+```bash
+./.venv/bin/python scripts/predict.py "data/real/Screenshot 2026-07-23 at 21.20.04.png" --model finetuned
+```
+
 ## Training on your own data
 
 ```bash
