@@ -37,8 +37,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Transcribe handwriting from an image.")
     parser.add_argument("image", help="Path to the handwriting photo")
     parser.add_argument("--config", default=None, help="YAML config path (default: config/default.yaml)")
-    parser.add_argument("--model", choices=["base", "large"], default=None,
-                        help="Override the model size from the config")
+    parser.add_argument("--model", default=None,
+                        help="Model short name from the config checkpoints map (base/large/finetuned/...)")
     parser.add_argument("--debug", metavar="DIR", default=None,
                         help="Save intermediate images (preprocessed page, line crops) to DIR")
     args = parser.parse_args()

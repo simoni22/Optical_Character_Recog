@@ -42,6 +42,25 @@ Format per entry: context → decision → why → alternatives rejected.
 - **Decision:** `scripts/predict.py` (CLI, with `--debug` intermediate-image dumps) and `scripts/app.py` (drag-and-drop Gradio page showing per-line crops next to their transcriptions).
 - **Why:** CLI for scripting/evaluation; the web UI is the "upload a picture, read the words" experience the team asked for and doubles as an error-analysis view (you can see exactly which line crop produced which text).
 
+## 2026-07-23 — Phase 2: fine-tune TrOCR-base on real uploaded pictures (no synthetic data)
+
+- **Context:** The course assignment mandates designing, *training*, and evaluating the OCR system. Phase-1 diagnosis on real child writing (test_pic.jpg) gave CER 32.4% with clean segmentation — the recognizer is the bottleneck. The team explicitly rejected synthetic data generation and font downloading.
+- **Decision:** Fine-tune `microsoft/trocr-base-handwritten` locally (MPS) on line crops cut from real pictures the team uploads to `data/real/`. `trocr-large` stays untouched.
+- **Why:** Real data only, per team decision; base is small enough to train on the Mac. The recognizer interface from phase 1 lets the fine-tuned checkpoint drop in without touching the pipeline.
+- **Rejected:** Synthetic child-style rendering + font pack (team decision); Colab training (team chose local so Claude can run it end-to-end).
+
+## 2026-07-23 — Labeling and split policy for the real dataset
+
+- **Transcriptions are literal**: the child's misspellings are kept ("reases", "harts") — the model must learn to read what is written, not what was meant. Case follows what a careful human reads off the page.
+- **Unusable crops stay in labels.csv with empty text** (excluded from training/eval automatically): torn-paper noise, printed headers, multi-line merged blobs, and all crops from the "Dear Mom" card photo — segmentation fails on its busy background (hand, keyboard, torn page). Documented as a known preprocessing limitation.
+- **Split is by source picture, never by line** (a page's writing style must not leak train→test); assignment is a deterministic hash of the picture name, and test_pic.jpg is pinned to test as the 32.4%-CER phase-1 baseline anchor.
+- **Draft-then-review labeling**: prepare_data.py pre-fills transcriptions with the base model and flags them `needs_review=1`; a human (or Claude reading the crops) corrects them. Re-runs never overwrite reviewed rows.
+
+## 2026-07-23 — Tiny-data training regime
+
+- **Decision:** LR 1e-5 cosine, augmentation (label-preserving geometric/photometric jitter) on train only, val-CER checkpoint selection with early stopping, seeded, config-driven (config/finetune.yaml). **No label smoothing**: HF Trainer's `label_smoothing_factor` strips `labels` from the forward pass, but VisionEncoderDecoder derives `decoder_input_ids` from `labels` — the combination crashes at the first step.
+- **Why:** With ~17 training lines the model memorizes within a few epochs; checkpoint selection by val CER matters more than epoch count, and augmentation is the main defense against overfitting. An overfit-8-lines smoke test gates every training change (train CER→~0 proves the wiring).
+
 ## 2026-07-23 — Preprocessing output stays grayscale (binarization internal only)
 
 - **Decision:** The model receives denoised/deskewed/CLAHE grayscale crops; hard binarization (adaptive threshold) is used only inside segmentation to find lines.

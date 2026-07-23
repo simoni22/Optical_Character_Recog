@@ -46,7 +46,8 @@ demo = gr.Interface(
     fn=transcribe,
     inputs=[
         gr.Image(label="Handwriting photo", type="numpy"),
-        gr.Dropdown(["base", "large"], value=CONFIG["model"]["name"], label="Model size"),
+        gr.Dropdown(sorted(CONFIG["model"]["checkpoints"]), value=CONFIG["model"]["name"],
+                    label="Model"),
     ],
     outputs=[
         gr.Textbox(label="Transcription", lines=4, show_copy_button=True),
