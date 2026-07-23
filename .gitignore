@@ -1,0 +1,30 @@
+# Environments
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Data & experiments (per CLAUDE.md)
+data/raw/
+data/processed/
+data/synthetic/
+experiments/
+
+# Model caches / checkpoints
+models_cache/
+*.ckpt
+*.pt
+*.bin
+*.safetensors
+
+# Debug output
+debug_output/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

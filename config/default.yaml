@@ -1,0 +1,24 @@
+# Default configuration — every run is reproducible from a config file (CLAUDE.md §11).
+model:
+  # Which pretrained TrOCR checkpoint to use: "base" (fast, ~1.3 GB) or "large" (more accurate, ~2.4 GB).
+  name: base
+  checkpoints:
+    base: microsoft/trocr-base-handwritten
+    large: microsoft/trocr-large-handwritten
+  device: auto        # auto | mps | cpu
+  num_beams: 4        # beam-search width at decode time; 1 = greedy
+  max_new_tokens: 64  # per text line
+  batch_size: 4       # line crops per forward pass
+
+preprocessing:
+  max_side: 2000      # downscale photos whose longest side exceeds this (px)
+  denoise: true
+  deskew: true
+  deskew_max_angle: 15.0  # ignore implausible skew estimates beyond this (degrees)
+  clahe: true
+
+segmentation:
+  # Blobs smaller than this fraction of the image area are treated as noise.
+  min_area_ratio: 0.0005
+  min_height_px: 12
+  pad_px: 12
