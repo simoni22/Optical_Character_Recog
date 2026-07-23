@@ -3,7 +3,7 @@
 
     python scripts/train.py                          # full run per config/finetune.yaml
     python scripts/train.py --smoke                  # overfit a tiny subset to prove wiring
-    python scripts/train.py --run-name childtune-v2  # separate experiment dir
+    python scripts/train.py --run-name my-experiment  # separate experiment dir
 """
 import argparse
 import sys

@@ -1,4 +1,6 @@
-run_name: childtune-v5
+# Name for the NEXT training run. Never reuse "childtune-v3" - that is the
+# registered submission model and would be overwritten.
+run_name: childtune-v6
 seed: 42
 data:
   labels_csv: data/real/lines/labels.csv
