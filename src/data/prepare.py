@@ -1,13 +1,8 @@
-"""Turn uploaded pictures in data/real/ into labeled line crops for fine-tuning.
+"""Turn pictures in data/real/ into labeled line crops for fine-tuning.
 
-Flow: each picture is preprocessed and segmented with the phase-1 pipeline,
-line crops land in data/real/lines/, and labels.csv holds one row per crop
-(file, source, split, text, needs_review). Draft transcriptions can be
-pre-filled by the base model and are flagged for human review.
-
-Split is by SOURCE PICTURE, never by line: a page's writing style must not
-leak from train into test. test_pic.jpg is pinned to the test split (it is
-the phase-1 diagnosis image and the anchor of the 32.4% CER baseline).
+Each picture is preprocessed and segmented; crops land in data/real/lines/ with
+one labels.csv row per crop. Split is by SOURCE PICTURE, never by line, so a
+page's writing style cannot leak from train into test.
 """
 import csv
 import hashlib
@@ -58,9 +53,8 @@ def find_source_images(real_dir: Path) -> list[Path]:
 
 def find_manual_line_dirs(real_dir: Path) -> list[Path]:
     """Subdirectories of data/real/ (except lines/) hold manually cropped
-    single-line images: each file is taken as one text line verbatim — no
-    segmentation. They default to the train split (they exist because someone
-    deliberately cropped them for training)."""
+    single-line images: each file is one text line, no segmentation. They
+    default to the train split."""
     return sorted(
         p for p in real_dir.iterdir()
         if p.is_dir() and p.name != "lines"

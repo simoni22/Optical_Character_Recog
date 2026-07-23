@@ -22,7 +22,7 @@ _recognizers: dict[str, TrOCRRecognizer] = {}
 
 
 def get_recognizer(model_name: str) -> TrOCRRecognizer:
-    """Cache one recognizer per checkpoint so switching sizes doesn't reload."""
+    """Cache one recognizer per checkpoint so switching models doesn't reload."""
     checkpoint = resolve_checkpoint(CONFIG, model_name)
     if checkpoint not in _recognizers:
         _recognizers[checkpoint] = TrOCRRecognizer.from_config(CONFIG, checkpoint)

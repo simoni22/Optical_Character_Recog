@@ -1,6 +1,5 @@
-# Default configuration — every run is reproducible from a config file (CLAUDE.md §11).
 model:
-  # Which TrOCR checkpoint to use: "base" (pretrained) or "finetuned" (ours).
+  # Active checkpoint: "base" (pretrained) or "finetuned".
   name: base
   checkpoints:
     base: microsoft/trocr-base-handwritten

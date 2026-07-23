@@ -2,7 +2,7 @@
 """Evaluate the pipeline on a folder of images with ground-truth transcriptions.
 
 Each image (jpg/jpeg/png) must have a same-stem .txt file next to it holding the
-reference text. Reports per-image and corpus CER/WER (CLAUDE.md §6.6).
+reference text. Reports per-image and corpus CER/WER.
 
     python scripts/evaluate.py data/my_test_set/ [--model finetuned]
 """

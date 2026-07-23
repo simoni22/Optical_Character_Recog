@@ -15,7 +15,8 @@ training:
   learning_rate: 2.0e-05
   warmup_ratio: 0.1
   weight_decay: 0.01
-  label_smoothing: 0.0
+  label_smoothing: 0.0  # keep 0: HF label smoothing is incompatible with VisionEncoderDecoder
+
   early_stopping_patience: 100
   eval_num_beams: 4
   output_root: experiments

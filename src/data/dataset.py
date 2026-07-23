@@ -1,14 +1,5 @@
-"""Dataset over labeled line crops for TrOCR fine-tuning.
-
-Each item: line crop image -> processor pixel_values; transcription -> token
-ids with padding masked to -100 so the cross-entropy loss ignores pad
-positions (the standard seq2seq labeling convention).
-
-Train-time augmentation jitters the *existing* real crops (geometry, lighting,
-noise) — no new content is created, but a small real dataset effectively
-multiplies, which is the difference between memorizing tens of lines and
-learning child letterforms from them.
-"""
+"""Dataset over labeled line crops for TrOCR fine-tuning. Crop -> pixel_values;
+text -> token ids with padding masked to -100 for the loss."""
 import csv
 from pathlib import Path
 

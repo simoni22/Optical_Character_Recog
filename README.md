@@ -53,9 +53,8 @@ python3 -m venv .venv
 The first run downloads the pretrained base model (~1.3 GB) from Hugging Face;
 after that everything works offline.
 
-> **Note:** the fine-tuned model (`experiments/finetuned/best/`, ~1.2 GB) is included
-> in the submission archive but is git-ignored. If you cloned this repo without it, use
-> `--model base`, or recreate it with the training workflow below.
+> **Note:** the fine-tuned model lives in `experiments/finetuned/best/` (~1.2 GB). If it
+> is missing, use `--model base`, or recreate it with the training workflow below.
 
 ## Usage
 
@@ -88,7 +87,7 @@ Point at a folder of images with same-stem `.txt` ground-truth files:
 ./.venv/bin/python scripts/evaluate.py data/samples/ --model finetuned
 ```
 
-`data/samples/` ships with 9 rendered example images. CER = character-level edit
+`data/samples/` ships with rendered example images. CER = character-level edit
 distance ÷ reference length; WER is the same at word level; 0 is perfect, lower is better.
 
 ### Training on your own handwriting data
@@ -128,9 +127,9 @@ src/
   training/      Seq2SeqTrainer fine-tuning loop
   evaluation/    CER/WER metrics (jiwer)
   utils/         config loading, debug visualization
-scripts/         predict.py, app.py, evaluate.py, prepare_data.py, train.py,
-                 make_test_samples.py (renders the data/samples set)
+scripts/         predict.py, app.py, evaluate.py, prepare_data.py, train.py
 data/samples/    rendered example images + ground truths (demo/evaluation)
+data/real/       real single-line handwriting samples
 experiments/     fine-tuned model checkpoint (finetuned/best)
 tests/           unit tests
 ```

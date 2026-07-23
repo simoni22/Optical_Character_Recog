@@ -1,11 +1,5 @@
-"""Fine-tune TrOCR-base on labeled real line crops.
-
-Uses Hugging Face Seq2SeqTrainer (CLAUDE.md §11: don't reinvent the training
-loop). Small-data regime: low learning rate, augmentation on the train split,
-val CER decides the best checkpoint and early stopping — on tens/hundreds of
-lines the model overfits within a few epochs, so checkpoint selection matters
-more than epoch count.
-"""
+"""Fine-tune TrOCR on labeled line crops via Seq2SeqTrainer. Val CER selects the
+best checkpoint and drives early stopping (small data overfits within epochs)."""
 import random
 from pathlib import Path
 from typing import Any

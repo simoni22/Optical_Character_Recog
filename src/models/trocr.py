@@ -1,10 +1,5 @@
-"""Pretrained TrOCR wrapper — the recognition half of the hybrid pipeline.
-
-TrOCR pairs a ViT image encoder with a transformer text decoder, pretrained by
-Microsoft on (adult) English handwriting. We run it inference-only: no training
-in phase 1. This class is the clean seam where a fine-tuned checkpoint drops in
-later without touching preprocessing.
-"""
+"""TrOCR wrapper: ViT image encoder + transformer text decoder, run inference-only
+on single-line crops."""
 from typing import Any
 
 import numpy as np
