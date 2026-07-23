@@ -23,14 +23,24 @@ Built and verified:
 - `src/training/train.py` — Seq2SeqTrainer, val-CER checkpoint selection, seeded, config-driven. Overfit smoke test passes (8 lines → train CER 2.7% in 2 min on MPS).
 - Training runs: childtune-v1 (LR 1e-5, early-stopped at epoch 11 — undertrained; the 2-line val set is too weak a signal), childtune-v2 (LR 2e-5, 80 epochs, train loss → 0.58).
 
+### Results (childtune-v2, superseded)
+
+First runs (v1 undertrained, v2 on 17 lines) barely moved test CER: 0.484 → 0.452. Root cause found by the team: page-photo crops carried ghost ink from vertically overlapping lines — contradictory supervision.
+
+### 2026-07-23 (night) — data cleanup and childtune-v3 (current model)
+
+- Segmentation fixes: vertical-overlap row grouping + projection-valley splitting of merged multi-line blobs (recovered 3 lines from the note).
+- Team decision: **train only on inherently single-line images** (11 screenshot lines); the note's 9 labeled page-photo crops moved to the test split (now 14 lines). v1/v2/smoke checkpoints deleted.
+- childtune-v3: from base, 100 epochs, LR 2e-5, ~11.5 min on MPS, train loss 0.61.
+
 ### Results on the held-out test lines (never trained on)
 
 | Model | CER | WER |
 |---|---|---|
-| base (pretrained) | 0.484 | 0.933 |
-| childtune-v2 | 0.452 | 0.867 |
+| base (pretrained) | 0.357 | 0.722 |
+| **childtune-v3** | **0.273** | **0.556** |
 
-**Honest read:** the training methodology is proven end-to-end, but 17 training lines — mostly in styles unlike the test pictures — cannot teach child letterforms, so the accuracy gain is marginal. The failing test lines (test_pic's "animals", the widely-spaced apple sentence) fail for both models. Neat-handwriting sanity set (data/samples): **no regression** — childtune-v2 scores CER 0.004 / WER 0.019 vs base's 0.025 / 0.111 (the fine-tune removed base's spurious-punctuation habit).
+A 24% relative CER reduction. Child-print note lines improved most: "I can not", "come out", "Because I" now perfect; the apple sentence CER 0.643 → 0.357. Still failing: test_pic's "animals" (extreme letterforms, no training example of that child), "harts", "reases" fragments. Neat-handwriting sanity set: **no regression** (CER 0.004 vs base's 0.025).
 
 ### The lever: more data
 

@@ -1,4 +1,4 @@
-run_name: childtune-v2
+run_name: childtune-v3
 seed: 42
 data:
   labels_csv: data/real/lines/labels.csv
@@ -8,13 +8,13 @@ model:
   checkpoint: microsoft/trocr-base-handwritten
   freeze_encoder: false
 training:
-  epochs: 80
+  epochs: 100
   batch_size: 8
   grad_accum: 1
   learning_rate: 2.0e-05
   warmup_ratio: 0.1
   weight_decay: 0.01
   label_smoothing: 0.0
-  early_stopping_patience: 80
+  early_stopping_patience: 100
   eval_num_beams: 4
   output_root: experiments
