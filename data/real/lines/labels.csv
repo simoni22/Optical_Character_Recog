@@ -6,19 +6,33 @@ file,source,split,text,needs_review
 649567e9a0ba5_0mi3iodtgu5a1__700_line05.png,649567e9a0ba5_0mi3iodtgu5a1__700,test,,0
 649567e9a0ba5_0mi3iodtgu5a1__700_line06.png,649567e9a0ba5_0mi3iodtgu5a1__700,test,,0
 649567e9a0ba5_0mi3iodtgu5a1__700_line07.png,649567e9a0ba5_0mi3iodtgu5a1__700,test,,0
+649567e9a0ba5_0mi3iodtgu5a1__700_line08.png,649567e9a0ba5_0mi3iodtgu5a1__700,test,,0
+649567e9a0ba5_0mi3iodtgu5a1__700_line09.png,649567e9a0ba5_0mi3iodtgu5a1__700,test,,0
+649567e9a0ba5_0mi3iodtgu5a1__700_line10.png,649567e9a0ba5_0mi3iodtgu5a1__700,test,,0
+649567e9a0ba5_0mi3iodtgu5a1__700_line11.png,649567e9a0ba5_0mi3iodtgu5a1__700,test,,0
+649567e9a0ba5_0mi3iodtgu5a1__700_line12.png,649567e9a0ba5_0mi3iodtgu5a1__700,test,,0
+649567e9a0ba5_0mi3iodtgu5a1__700_line13.png,649567e9a0ba5_0mi3iodtgu5a1__700,test,,0
+649567e9a0ba5_0mi3iodtgu5a1__700_line14.png,649567e9a0ba5_0mi3iodtgu5a1__700,test,,0
+649567e9a0ba5_0mi3iodtgu5a1__700_line15.png,649567e9a0ba5_0mi3iodtgu5a1__700,test,,0
+649567e9a0ba5_0mi3iodtgu5a1__700_line16.png,649567e9a0ba5_0mi3iodtgu5a1__700,test,,0
+649567e9a0ba5_0mi3iodtgu5a1__700_line17.png,649567e9a0ba5_0mi3iodtgu5a1__700,test,,0
+649567e9a0ba5_0mi3iodtgu5a1__700_line18.png,649567e9a0ba5_0mi3iodtgu5a1__700,test,,0
 RestoredChildrensHandwriting-1_line01.png,RestoredChildrensHandwriting-1,train,,0
 RestoredChildrensHandwriting-1_line02.png,RestoredChildrensHandwriting-1,train,,0
 RestoredChildrensHandwriting-1_line03.png,RestoredChildrensHandwriting-1,train,,0
 RestoredChildrensHandwriting-1_line04.png,RestoredChildrensHandwriting-1,train,,0
-RestoredChildrensHandwriting-1_line05.png,RestoredChildrensHandwriting-1,train,I can not,0
-RestoredChildrensHandwriting-1_line06.png,RestoredChildrensHandwriting-1,train,come out,0
-RestoredChildrensHandwriting-1_line07.png,RestoredChildrensHandwriting-1,train,side for reases,0
-RestoredChildrensHandwriting-1_line08.png,RestoredChildrensHandwriting-1,train,reases.,0
-RestoredChildrensHandwriting-1_line09.png,RestoredChildrensHandwriting-1,train,,0
-RestoredChildrensHandwriting-1_line10.png,RestoredChildrensHandwriting-1,train,,0
-RestoredChildrensHandwriting-1_line11.png,RestoredChildrensHandwriting-1,train,harts,0
+RestoredChildrensHandwriting-1_line05.png,RestoredChildrensHandwriting-1,train,,0
+RestoredChildrensHandwriting-1_line06.png,RestoredChildrensHandwriting-1,train,I can not,0
+RestoredChildrensHandwriting-1_line07.png,RestoredChildrensHandwriting-1,train,come out,0
+RestoredChildrensHandwriting-1_line08.png,RestoredChildrensHandwriting-1,train,side for reases,0
+RestoredChildrensHandwriting-1_line09.png,RestoredChildrensHandwriting-1,train,for reases.,0
+RestoredChildrensHandwriting-1_line10.png,RestoredChildrensHandwriting-1,train,Because I,0
+RestoredChildrensHandwriting-1_line11.png,RestoredChildrensHandwriting-1,train,bumped my,0
 RestoredChildrensHandwriting-1_line12.png,RestoredChildrensHandwriting-1,train,,0
-RestoredChildrensHandwriting-1_line13.png,RestoredChildrensHandwriting-1,train,by Susan Heidik,0
+RestoredChildrensHandwriting-1_line13.png,RestoredChildrensHandwriting-1,train,head and it,0
+RestoredChildrensHandwriting-1_line14.png,RestoredChildrensHandwriting-1,train,harts,0
+RestoredChildrensHandwriting-1_line15.png,RestoredChildrensHandwriting-1,train,,0
+RestoredChildrensHandwriting-1_line16.png,RestoredChildrensHandwriting-1,train,by Susan Heidik,0
 Screenshot 2026-07-23 at 21.19.11_line01.png,Screenshot 2026-07-23 at 21.19.11,train,The quick brown fox jumps over the Lazy dog.,0
 Screenshot 2026-07-23 at 21.19.21_line01.png,Screenshot 2026-07-23 at 21.19.21,train,My favorite color is blue.,0
 Screenshot 2026-07-23 at 21.19.49_line01.png,Screenshot 2026-07-23 at 21.19.49,train,Today I went to school with a big smile.,0
