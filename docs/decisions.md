@@ -61,6 +61,12 @@ Format per entry: context → decision → why → alternatives rejected.
 - **Decision:** LR 1e-5 cosine, augmentation (label-preserving geometric/photometric jitter) on train only, val-CER checkpoint selection with early stopping, seeded, config-driven (config/finetune.yaml). **No label smoothing**: HF Trainer's `label_smoothing_factor` strips `labels` from the forward pass, but VisionEncoderDecoder derives `decoder_input_ids` from `labels` — the combination crashes at the first step.
 - **Why:** With ~17 training lines the model memorizes within a few epochs; checkpoint selection by val CER matters more than epoch count, and augmentation is the main defense against overfitting. An overfit-8-lines smoke test gates every training change (train CER→~0 proves the wiring).
 
+## 2026-07-23 — trocr-large removed from the project
+
+- **Context:** The large checkpoint was kept as an accuracy-comparison toggle; on real children's writing the team found base performed better, and the project's model is now the fine-tuned base (childtune-v2).
+- **Decision:** Remove `large` from the config/UI/docs and delete its 4.2 GB Hugging Face cache copy. Team decision.
+- **Consequence:** Re-adding it later is one config line (`large: microsoft/trocr-large-handwritten`) plus the re-download.
+
 ## 2026-07-23 — Preprocessing output stays grayscale (binarization internal only)
 
 - **Decision:** The model receives denoised/deskewed/CLAHE grayscale crops; hard binarization (adaptive threshold) is used only inside segmentation to find lines.

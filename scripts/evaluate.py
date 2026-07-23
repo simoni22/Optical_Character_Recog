@@ -4,7 +4,7 @@
 Each image (jpg/jpeg/png) must have a same-stem .txt file next to it holding the
 reference text. Reports per-image and corpus CER/WER (CLAUDE.md §6.6).
 
-    python scripts/evaluate.py data/my_test_set/ [--model large]
+    python scripts/evaluate.py data/my_test_set/ [--model finetuned]
 """
 import argparse
 import sys
@@ -31,7 +31,7 @@ def main() -> None:
                         help="Which labels.csv split to evaluate (default: test)")
     parser.add_argument("--config", default=None)
     parser.add_argument("--model", default=None,
-                        help="Model short name from the config checkpoints map (base/large/finetuned/...)")
+                        help="Model short name from the config checkpoints map (base/finetuned/...)")
     args = parser.parse_args()
 
     samples = []

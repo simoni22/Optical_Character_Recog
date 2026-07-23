@@ -2,7 +2,7 @@
 """CLI: photo of handwriting in, text out.
 
     python scripts/predict.py path/to/image.jpg
-    python scripts/predict.py image.jpg --model large --debug debug_output/
+    python scripts/predict.py image.jpg --model finetuned --debug debug_output/
 """
 import argparse
 import sys
@@ -38,7 +38,7 @@ def main() -> None:
     parser.add_argument("image", help="Path to the handwriting photo")
     parser.add_argument("--config", default=None, help="YAML config path (default: config/default.yaml)")
     parser.add_argument("--model", default=None,
-                        help="Model short name from the config checkpoints map (base/large/finetuned/...)")
+                        help="Model short name from the config checkpoints map (base/finetuned/...)")
     parser.add_argument("--debug", metavar="DIR", default=None,
                         help="Save intermediate images (preprocessed page, line crops) to DIR")
     args = parser.parse_args()
