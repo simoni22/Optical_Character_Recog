@@ -56,6 +56,19 @@ v4 vs v3 is within the noise of a 14-line test set: v3 edges CER, v4 edges WER. 
 
 Neat-samples check: v4 CER 0.033 — a *slight* regression vs base (0.025) and v3 (0.004); specializing harder toward messy child print costs a little on clean handwriting. Acceptable trade for this project's goal; worth re-checking on future runs.
 
+### 2026-07-23 (later) — childtune-v5: sharks notebook page — NEGATIVE RESULT, not registered
+
+Added a notebook page (10 lines: 5 neat red teacher + 5 pencil child copies; one red + one pencil to val → 4 val lines; 27 train). v5 trained from base, same regime.
+
+| Model | test CER | test WER | neat CER |
+|---|---|---|---|
+| childtune-v4 (registered) | 0.305 | 0.528 | 0.033 |
+| childtune-v5 | 0.331 | 0.528 | **0.210** |
+
+v5 regressed: it drops words/truncates ("I can not" → "I count", "I used" → "I", "bumped my" → "buzzed"), and the neat-samples canary collapsed (0.033 → 0.210) — exactly what that check exists to catch. Likely cause: the page photo is low-resolution (~500 px wide, blurry line crops) with ghost ink from neighboring lines; a third of the training set teaching "blurry smudge → short text" damaged the model's decoding behavior. `finetuned` stays on v4.
+
+**Lesson recorded:** data *quality* gates data *quantity* — new pictures must be sharp (aim ≥1500 px page width) and cleanly cropped before they help. A re-shot/higher-resolution version of the same page, or hand-cropped lines from it, is worth retrying (as childtune-v6).
+
 ### The lever: more data
 
 Everything is in place so that adding pictures is the *only* remaining step to better accuracy:
