@@ -1,24 +1,20 @@
-# Fine-tuning configuration — one run is fully reproducible from this file + seed.
-run_name: childtune-v1
+run_name: childtune-v2
 seed: 42
-
 data:
   labels_csv: data/real/lines/labels.csv
   max_target_length: 96
-  augment: true            # train split only; label-preserving jitter of real crops
-
+  augment: true
 model:
-  checkpoint: microsoft/trocr-base-handwritten   # base only — large stays untouched
-  freeze_encoder: false    # set true to train decoder only (faster, less capacity)
-
+  checkpoint: microsoft/trocr-base-handwritten
+  freeze_encoder: false
 training:
-  epochs: 60               # early stopping usually ends the run much sooner
+  epochs: 80
   batch_size: 8
   grad_accum: 1
-  learning_rate: 1.0e-5    # small: we adapt, not retrain, the pretrained weights
+  learning_rate: 2.0e-05
   warmup_ratio: 0.1
   weight_decay: 0.01
-  label_smoothing: 0.1     # softens over-confident wrong letters on tiny data
-  early_stopping_patience: 8   # epochs of no val-CER improvement before stopping
+  label_smoothing: 0.0
+  early_stopping_patience: 80
   eval_num_beams: 4
   output_root: experiments
