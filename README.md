@@ -8,9 +8,9 @@ text and it returns the written words as digital text.
 ## How it works
 
 ```
-photo ─► preprocessing (OpenCV) ─► line segmentation ─► TrOCR ─► text
-         grayscale, denoise,        page → single-line     transformer
-         deskew, contrast           crops                  recognizer
+photo -> preprocessing (OpenCV) -> line segmentation -> TrOCR -> text
+         grayscale, denoise,        page into single-     transformer
+         deskew, contrast           line crops            recognizer
 ```
 
 Two models are configured: `base` (pretrained `microsoft/trocr-base-handwritten`)
