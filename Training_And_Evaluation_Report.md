@@ -115,15 +115,89 @@ held-out test set (Section 5).
 
 ## 5. Test evaluation
 
-_To be added after the test step is run._
+Both models were run on the **73 held-out test lines** (from `data/test/` pages,
+never seen in training). Each line crop was fed directly to the recognizer, so
+this measures recognition only. A line counts as an exact match when the
+transcription matches the ground truth exactly, including capitalization and
+punctuation. CER and WER are pooled over all 73 lines.
 
-Planned contents: base model versus fine-tuned model on the 73 held-out test
-lines, reported as CER and WER for each model, plus a per-model view of which
-lines each read correctly and an error analysis. A neat-handwriting sanity check
-is included to confirm the fine-tuned model does not regress on clean writing.
+### 5.1 Headline results
+
+| Model | CER | WER | Exact matches (of 73) |
+|---|---|---|---|
+| Base (pretrained) | 0.168 | 0.329 | 15 |
+| **Fine-tuned (ours)** | **0.131** | **0.189** | **30** |
+
+Fine-tuning reduced character error by **22%** and word error by **43%**
+relative to the base model, and **doubled** the number of perfectly transcribed
+lines (15 to 30). The fine-tuned model is better on every metric.
+
+### 5.2 What fine-tuning fixed (21 lines)
+
+21 lines were wrong for the base model but exact for the fine-tuned model. Two
+patterns account for most of them:
+
+- **Spurious trailing punctuation removed.** The base model habitually appends a
+  stray " .", " ,", or "..." to a correctly read line; the fine-tuned model
+  learned not to. Examples (base -> fine-tuned):
+  - `We found a hidden tunnel ,` -> `We found a hidden tunnel`
+  - `My brother built a wooden boat ...` -> `My brother built a wooden boat`
+  - `We discovered a secret garden .` -> `We discovered a secret garden`
+- **Letterform misreads corrected.** For example the base model read "stopped"
+  as `starred` in "The old clock stopped working"; the fine-tuned model read it
+  correctly.
+
+### 5.3 Where fine-tuning regressed (6 lines)
+
+6 lines were exact for the base model but wrong for the fine-tuned model. The
+fine-tuned model's characteristic failure is **truncation, dropping the last
+word or two** of a line:
+
+- `A tiny green frog` -> `A tiny green`
+- `Tomorrow we will visit the museum` -> `Tomorrow we will visit the`
+- `The dog ran across the yard` -> `The dog can across the`
+
+It also made a few word substitutions (`Blue kite flies high` -> `Blue rice
+flies high`). This is the behavior to target with more data next.
+
+### 5.4 Hardest lines (37 both wrong)
+
+On the 37 lines neither model got exactly right, the two models fail
+differently: the base model tends to **hallucinate extra text** (for example one
+line became "Weekly of the Year of the Year of the Year..."), while the
+fine-tuned model tends to **stop short** (the same line became "Be a"). The
+fine-tuned model's errors are shorter and more contained, which is why its WER is
+far lower even though many hard lines remain unsolved. These are mostly the
+messiest, most irregular child lines.
+
+### 5.5 Neat-handwriting sanity check
+
+To check the fine-tuned model did not lose its general ability, both models were
+also run on the rendered neat-handwriting samples:
+
+| Model | CER (neat) | WER (neat) |
+|---|---|---|
+| Base | 0.025 | 0.111 |
+| Fine-tuned | 0.099 | 0.111 |
+
+The fine-tuned model gave up some accuracy on clean handwriting (CER 0.025 ->
+0.099, same WER). This is the expected cost of specializing a small model toward
+messy child print, and is an accepted trade for this project's goal.
 
 ---
 
 ## 6. Conclusion
 
-_To be added after evaluation._
+Fine-tuning the base model on real children's handwriting produced a clearly
+better recognizer for the target domain. On data neither model was trained on,
+the fine-tuned model cut character error by 22% and word error by 43%, and
+doubled the number of exactly transcribed lines (15 to 30 of 73). It removed the
+base model's stray-punctuation habit and corrected a range of child letterforms.
+
+The costs are honest and bounded: a modest regression on clean adult-style
+handwriting, and a tendency to truncate the end of some lines. Both point to the
+same fix, which is the highest-value next step: **more labeled real pages, from
+more children**, so the model sees enough of the target distribution to stop
+truncating and to solve more of the hardest lines. The pipeline supports this
+directly: new pages drop into `data/train/`, are segmented and labeled, and the
+model retrains from base with a single command.
