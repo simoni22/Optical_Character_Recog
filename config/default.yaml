@@ -21,4 +21,5 @@ segmentation:
   min_area_ratio: 0.0005   # blobs smaller than this fraction of the image are noise
   min_height_px: 12        # discard boxes shorter than this
   min_height_ratio: 0.4    # drop lines shorter than this * median line height (stray dots)
+  min_ink_ratio: 0.012     # drop boxes with less ink than this fraction (edge/background slivers)
   pad_px: 10               # padding added around each line crop

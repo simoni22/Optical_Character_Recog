@@ -97,15 +97,27 @@ def _drop_small(boxes: list[tuple[int, int, int, int]], min_height_ratio: float)
     return [b for b in boxes if b[3] >= min_height_ratio * median_h]
 
 
+def _drop_empty(binary: np.ndarray, boxes: list[tuple[int, int, int, int]],
+                min_ink_ratio: float) -> list[tuple[int, int, int, int]]:
+    """Remove boxes with almost no ink (page-edge/background slivers)."""
+    kept = []
+    for x, y, w, h in boxes:
+        if binary[y:y + h, x:x + w].mean() / 255.0 >= min_ink_ratio:
+            kept.append((x, y, w, h))
+    return kept
+
+
 def segment_lines(gray: np.ndarray, config: dict[str, Any]) -> list[LineRegion]:
     """Split a preprocessed grayscale page into ordered line crops; falls back to
     the whole image when nothing is detected (e.g. a tight single-word photo)."""
     cfg = config["segmentation"]
     h, w = gray.shape
+    binary = ink_mask(gray)
     boxes = _candidate_boxes(gray, cfg["min_area_ratio"], cfg["min_height_px"])
-    boxes = _split_tall_boxes(ink_mask(gray), boxes, cfg["min_height_px"])
+    boxes = _split_tall_boxes(binary, boxes, cfg["min_height_px"])
     boxes = _group_into_lines(boxes)
     boxes = _drop_small(boxes, cfg["min_height_ratio"])
+    boxes = _drop_empty(binary, boxes, cfg["min_ink_ratio"])
 
     if not boxes:
         return [LineRegion(crop=gray, box=(0, 0, w, h))]
