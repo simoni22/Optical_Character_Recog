@@ -24,15 +24,17 @@ Real handwriting pages were photographed, then split into individual line crops
 by the preprocessing and segmentation pipeline. Pages photographed on textured
 backgrounds were cropped upright before processing.
 
+**20 source pages** were used: 15 in `data/train/` and 5 in `data/test/`.
+
 **Split policy:** the split is by source page, so no page contributes lines to
 more than one split. The test pages are entirely separate photographs that
 neither training nor validation ever sees.
 
-| Split | Source | Usable line crops |
-|---|---|---|
-| Train | pages in `data/train/` | 128 |
-| Validation | pages in `data/train/` (4 held-out pages) | 45 |
-| Test | pages in `data/test/` (held out) | 73 |
+| Split | Source | Pages | Usable line crops |
+|---|---|---|---|
+| Train | `data/train/` | 11 | 128 |
+| Validation | `data/train/` (held-out pages) | 4 | 45 |
+| Test | `data/test/` (held out) | 5 | 73 |
 
 - Training data comes only from `data/train/` pages. Validation uses 4 of those
   pages held out from gradient updates (for checkpoint selection only).
