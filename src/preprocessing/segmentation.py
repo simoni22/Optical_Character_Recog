@@ -1,5 +1,9 @@
-"""Page -> ordered single-line crops. Binarize, dilate horizontally to merge
-words within a line, take contour boxes, split merged blobs, group into lines."""
+"""Page -> ordered single-line crops.
+
+Binarize, dilate horizontally so words within a line merge into one blob, take
+contour boxes, split blobs that weld two lines together, group boxes into lines
+by vertical overlap, then drop boxes far shorter than a real line (stray i-dots,
+edge slivers). Assumes an upright, background-free page (see crop_to_page)."""
 from dataclasses import dataclass
 from typing import Any
 
@@ -18,12 +22,9 @@ class LineRegion:
 def _candidate_boxes(gray: np.ndarray, min_area_ratio: float, min_height_px: int) -> list[tuple[int, int, int, int]]:
     h, w = gray.shape
     binary = ink_mask(gray)
-
-    # Kernel width scales with the page so word gaps merge but separate lines don't.
     kernel_w = max(20, w // 25)
     kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (kernel_w, 3))
     dilated = cv2.dilate(binary, kernel, iterations=2)
-
     contours, _ = cv2.findContours(dilated, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     min_area = min_area_ratio * h * w
     boxes = []
@@ -32,33 +33,6 @@ def _candidate_boxes(gray: np.ndarray, min_area_ratio: float, min_height_px: int
         if bw * bh >= min_area and bh >= min_height_px:
             boxes.append((x, y, bw, bh))
     return boxes
-
-
-def _group_into_lines(boxes: list[tuple[int, int, int, int]]) -> list[tuple[int, int, int, int]]:
-    """Merge boxes into lines by majority vertical overlap (a center-in-band rule
-    lets descenders stretch the band and swallow neighboring lines)."""
-    if not boxes:
-        return []
-    boxes = sorted(boxes, key=lambda b: b[1] + b[3] / 2)
-    lines: list[list[tuple[int, int, int, int]]] = [[boxes[0]]]
-    for box in boxes[1:]:
-        current = lines[-1]
-        line_top = min(b[1] for b in current)
-        line_bottom = max(b[1] + b[3] for b in current)
-        overlap = min(line_bottom, box[1] + box[3]) - max(line_top, box[1])
-        if overlap > 0.5 * box[3]:
-            current.append(box)
-        else:
-            lines.append([box])
-
-    merged = []
-    for group in lines:
-        x0 = min(b[0] for b in group)
-        y0 = min(b[1] for b in group)
-        x1 = max(b[0] + b[2] for b in group)
-        y1 = max(b[1] + b[3] for b in group)
-        merged.append((x0, y0, x1 - x0, y1 - y0))
-    return sorted(merged, key=lambda b: b[1])
 
 
 def _split_tall_boxes(binary: np.ndarray, boxes: list[tuple[int, int, int, int]],
@@ -88,14 +62,50 @@ def _split_tall_boxes(binary: np.ndarray, boxes: list[tuple[int, int, int, int]]
     return out
 
 
+def _group_into_lines(boxes: list[tuple[int, int, int, int]]) -> list[tuple[int, int, int, int]]:
+    """Merge boxes into lines by majority vertical overlap (words and their dots
+    on one baseline become a single line)."""
+    if not boxes:
+        return []
+    boxes = sorted(boxes, key=lambda b: b[1] + b[3] / 2)
+    lines: list[list[tuple[int, int, int, int]]] = [[boxes[0]]]
+    for box in boxes[1:]:
+        current = lines[-1]
+        line_top = min(b[1] for b in current)
+        line_bottom = max(b[1] + b[3] for b in current)
+        overlap = min(line_bottom, box[1] + box[3]) - max(line_top, box[1])
+        if overlap > 0.3 * box[3]:
+            current.append(box)
+        else:
+            lines.append([box])
+
+    merged = []
+    for group in lines:
+        x0 = min(b[0] for b in group)
+        y0 = min(b[1] for b in group)
+        x1 = max(b[0] + b[2] for b in group)
+        y1 = max(b[1] + b[3] for b in group)
+        merged.append((x0, y0, x1 - x0, y1 - y0))
+    return sorted(merged, key=lambda b: b[1])
+
+
+def _drop_small(boxes: list[tuple[int, int, int, int]], min_height_ratio: float) -> list[tuple[int, int, int, int]]:
+    """Remove lines far shorter than the median (stray dots, edge slivers)."""
+    if not boxes:
+        return []
+    median_h = float(np.median([b[3] for b in boxes]))
+    return [b for b in boxes if b[3] >= min_height_ratio * median_h]
+
+
 def segment_lines(gray: np.ndarray, config: dict[str, Any]) -> list[LineRegion]:
-    """Split a preprocessed page into ordered line crops; falls back to the whole
-    image when nothing is detected (e.g. a tight single-word photo)."""
+    """Split a preprocessed grayscale page into ordered line crops; falls back to
+    the whole image when nothing is detected (e.g. a tight single-word photo)."""
     cfg = config["segmentation"]
     h, w = gray.shape
     boxes = _candidate_boxes(gray, cfg["min_area_ratio"], cfg["min_height_px"])
     boxes = _split_tall_boxes(ink_mask(gray), boxes, cfg["min_height_px"])
     boxes = _group_into_lines(boxes)
+    boxes = _drop_small(boxes, cfg["min_height_ratio"])
 
     if not boxes:
         return [LineRegion(crop=gray, box=(0, 0, w, h))]

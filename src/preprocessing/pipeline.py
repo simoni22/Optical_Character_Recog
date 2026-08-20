@@ -24,6 +24,25 @@ def resize_max_side(gray: np.ndarray, max_side: int) -> np.ndarray:
     return cv2.resize(gray, (round(w * scale), round(h * scale)), interpolation=cv2.INTER_AREA)
 
 
+def crop_to_page(gray: np.ndarray, min_ratio: float = 0.3) -> np.ndarray:
+    """Crop to the bright paper region, dropping a darker background border
+    (carpet, desk). No-op when the page already fills the frame or no clear
+    page region is found."""
+    blur = cv2.GaussianBlur(gray, (9, 9), 0)
+    _, mask = cv2.threshold(blur, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    if not contours:
+        return gray
+    x, y, w, h = cv2.boundingRect(max(contours, key=cv2.contourArea))
+    ratio = (w * h) / float(gray.shape[0] * gray.shape[1])
+    if ratio < min_ratio or ratio > 0.97:
+        return gray  # detection failed, or the page already fills the frame
+    m = 6
+    y0, y1 = max(0, y - m), min(gray.shape[0], y + h + m)
+    x0, x1 = max(0, x - m), min(gray.shape[1], x + w + m)
+    return gray[y0:y1, x0:x1]
+
+
 def denoise(gray: np.ndarray) -> np.ndarray:
     return cv2.fastNlMeansDenoising(gray, None, h=10, templateWindowSize=7, searchWindowSize=21)
 
@@ -77,6 +96,8 @@ def ink_mask(gray: np.ndarray) -> np.ndarray:
 def preprocess(image: np.ndarray, config: dict[str, Any]) -> np.ndarray:
     cfg = config["preprocessing"]
     gray = to_grayscale(image)
+    if cfg.get("crop_to_page"):
+        gray = crop_to_page(gray)
     gray = resize_max_side(gray, cfg["max_side"])
     if cfg["denoise"]:
         gray = denoise(gray)
