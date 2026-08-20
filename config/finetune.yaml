@@ -2,7 +2,7 @@
 run_name: finetuned
 seed: 42
 data:
-  labels_csv: data/real/lines/labels.csv
+  labels_csv: data/lines/labels.csv
   max_target_length: 96
   augment: true
 model:
@@ -17,6 +17,6 @@ training:
   weight_decay: 0.01
   label_smoothing: 0.0  # keep 0: HF label smoothing is incompatible with VisionEncoderDecoder
 
-  early_stopping_patience: 100
+  early_stopping_patience: 8
   eval_num_beams: 4
   output_root: experiments
