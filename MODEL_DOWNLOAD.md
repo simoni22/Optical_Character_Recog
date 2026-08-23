@@ -11,7 +11,7 @@ before using `--model finetuned`.
 
 Download the model archive from Google Drive:
 
-**[ DOWNLOAD LINK: paste your Google Drive link here ]**
+**https://drive.google.com/file/d/14VCVd6qLOpKZt0uAAVwZ_VruSUWN7iUi/view?usp=sharing**
 
 The archive is a zip of the `best` model folder (about 1.2 GB).
 
