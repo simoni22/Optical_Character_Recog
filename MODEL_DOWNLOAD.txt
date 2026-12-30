@@ -1,8 +1,8 @@
 DOWNLOADING THE FINE-TUNED MODEL
 ================================
 
-The fine-tuned model is NOT included in this repository because it is about
-1.2 GB, too large for git. Download it separately and place it in the project
+The fine-tuned model is not stored in the git history because it is about
+1.2 GB, too large for git; it is attached to the repo as a GitHub Release. Download it separately and place it in the project
 before using "--model finetuned".
 
 (Without the fine-tuned model you can still run everything with the base model,
@@ -11,7 +11,11 @@ before using "--model finetuned".
 
 1. DOWNLOAD
 -----------
-Download the model archive from Google Drive:
+Download finetuned-best.zip from the GitHub Release (primary):
+
+  https://github.com/simoni22/Optical_Character_Recog/releases/tag/model-v1
+
+or from Google Drive (backup):
 
   https://drive.google.com/file/d/14VCVd6qLOpKZt0uAAVwZ_VruSUWN7iUi/view?usp=sharing
 
