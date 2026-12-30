@@ -1,0 +1,253 @@
+file,source,split,text,needs_review
+train_IMG_0484_line01.png,train/IMG_0484,train,The quick brown fox jumps over the Lazy dog.,1
+train_IMG_0484_line02.png,train/IMG_0484,train,My favorite color is blue.,1
+train_IMG_0484_line03.png,train/IMG_0484,train,Today I went to school with a big smile.,1
+train_IMG_0484_line04.png,train/IMG_0484,train,I like reading books before bed time.,1
+train_IMG_0484_line05.png,train/IMG_0484,train,We played soccer after lunch,1
+train_IMG_0484_line06.png,train/IMG_0484,train,The cat slept on the soft pillow,1
+train_IMG_0484_line07.png,train/IMG_0484,train,Please close the window before you leave,1
+train_IMG_0484_line08.png,train/IMG_0484,train,I ate an apple and a banana,1
+train_IMG_0484_line09.png,train/IMG_0484,train,it is raining outside,1
+train_IMG_0484_line10.png,train/IMG_0484,train,my teacher gave us a fun project,1
+train_IMG_0484_line11.png,train/IMG_0484,train,every bird has its own beautiful song,1
+train_IMG_0484_line12.png,train/IMG_0484,train,My name is michel.,1
+train_IMG_0484_line13.png,train/IMG_0484,train,I can count from one to one hundred,1
+train_IMG_0484_line14.png,train/IMG_0484,train,we visited the park on Saturday,1
+train_IMG_0484_line15.png,train/IMG_0484,train,The stars shine brightly at night,1
+train_IMG_0484_line16.png,train/IMG_0484,train,My backpack is full of notebooks and pencils,1
+train_IMG_0484_line17.png,train/IMG_0484,train,She drew a colorful rainbow in her notebook,1
+train_IMG_0484_line18.png,train/IMG_0484,train,He enjoys building towers with blocks,1
+train_IMG_0484_line19.png,train/IMG_0484,train,Always remember to wash your hands,1
+train_IMG_0484_line20.png,train/IMG_0484,train,The bus arrived exactly at eight o'clock,1
+train_IMG_0484_line21.png,train/IMG_0484,train,I found a shiny coin on the sidewalk,1
+train_IMG_0484_line22.png,train/IMG_0484,train,The flowers bloom in spring,1
+train_IMG_0484_line23.png,train/IMG_0484,train,My family likes to cook dinner together,1
+train_IMG_0484_line24.png,train/IMG_0484,train,We watched a funny movie yesterday,1
+train_IMG_0484_line25.png,train/IMG_0484,train,The cake tasted sweet and delicious,1
+train_IMG_0484_line26.png,train/IMG_0484,train,I finished my homework before dinner,1
+train_IMG_0485_line01.png,train/IMG_0485,train,Please write your name clearly on the paper,1
+train_IMG_0485_line02.png,train/IMG_0485,train,The airplane flew above the clouds,1
+train_IMG_0485_line03.png,train/IMG_0485,train,A friendly dog greeted everyone,1
+train_IMG_0485_line04.png,train/IMG_0485,train,My best friend lives nearby,1
+train_IMG_0485_line05.png,train/IMG_0485,train,The library is quiet and peaceful,1
+train_IMG_0485_line06.png,train/IMG_0485,train,I drank a glass of cold water,1
+train_IMG_0485_line07.png,train/IMG_0485,train,There are twenty-four hours in a day,1
+train_IMG_0485_line08.png,train/IMG_0485,train,The baby laughed at the silly face,1
+train_IMG_0485_line09.png,train/IMG_0485,train,We planted a small tree in the garden.,1
+train_IMG_0485_line10.png,train/IMG_0485,train,open the door carefully and come inside,1
+train_IMG_0485_line11.png,train/IMG_0485,train,I enjoy solving puzzles on weekends,1
+train_IMG_0485_line12.png,train/IMG_0485,train,The clock shows three thirty,1
+train_IMG_0485_line13.png,train/IMG_0485,train,My pencil is sharp and ready to write,1
+train_IMG_0485_line14.png,train/IMG_0485,train,birds build nests in the trees,1
+train_IMG_0485_line15.png,train/IMG_0485,train,The red ballon floated into the sky,1
+train_IMG_0485_line16.png,train/IMG_0485,train,we cleaned the classroom together,1
+train_IMG_0485_line17.png,train/IMG_0485,train,A Butterfly landed on the yellow flower,1
+train_IMG_0485_line18.png,train/IMG_0485,train,MY Shoes are comfortable for walking,1
+train_IMG_0485_line19.png,train/IMG_0485,train,The computer started very quickly today,1
+train_IMG_0485_line20.png,train/IMG_0485,train,I saw seven ducks swimming in THE LAKE,1
+train_IMG_0485_line21.png,train/IMG_0485,train,Please read the instructions carefully,1
+train_IMG_0485_line22.png,train/IMG_0485,train,LEARNING new things is exciting.,1
+train_IMG_0485_line23.png,train/IMG_0485,train,Tomorrow will be another wonderful day,1
+train_IMG_0485_line24.png,train/IMG_0485,train,Practice makes progress every single day,1
+train_IMG_0486_line01.png,train/IMG_0486,val,Good Morning,1
+train_IMG_0486_line02.png,train/IMG_0486,val,blue sky,1
+train_IMG_0486_line03.png,train/IMG_0486,val,Open wide,1
+train_IMG_0486_line04.png,train/IMG_0486,val,come here,1
+train_IMG_0486_line05.png,train/IMG_0486,val,run fast,1
+train_IMG_0486_line06.png,train/IMG_0486,val,Big red ball,1
+train_IMG_0486_line07.png,train/IMG_0486,val,The door opened.,1
+train_IMG_0486_line08.png,train/IMG_0486,val,Look outside,1
+train_IMG_0486_line09.png,train/IMG_0486,val,very cold,1
+train_IMG_0486_line10.png,train/IMG_0486,val,My dog barkes,1
+train_IMG_0486_line11.png,train/IMG_0486,val,Fresh orange juice,1
+train_IMG_0486_line12.png,train/IMG_0486,val,Close the book,1
+train_IMG_0486_line13.png,train/IMG_0486,val,I am ready,1
+train_IMG_0486_line14.png,train/IMG_0486,val,nice and warm,1
+train_IMG_0486_line15.png,train/IMG_0486,val,The sun rose,1
+train_IMG_0486_line16.png,train/IMG_0486,val,go home,1
+train_IMG_0486_line17.png,train/IMG_0486,val,wait here,1
+train_IMG_0486_line18.png,train/IMG_0486,val,a green apple,1
+train_IMG_0486_line19.png,train/IMG_0486,val,The cat jumped,1
+train_IMG_0486_line20.png,train/IMG_0486,val,Time to sleep,1
+train_IMG_0486_line21.png,train/IMG_0486,val,wash your hands,1
+train_IMG_0486_line22.png,train/IMG_0486,val,I found it,1
+train_IMG_0486_line23.png,train/IMG_0486,val,seven little birds.,1
+train_IMG_0486_line24.png,train/IMG_0486,val,Turn left,1
+train_IMG_0486_line25.png,train/IMG_0486,val,The rain stopped.,1
+train_IMG_0487_line01.png,train/IMG_0487,train,Eat your breakfast,1
+train_IMG_0487_line02.png,train/IMG_0487,train,My shoes hurt,1
+train_IMG_0487_line03.png,train/IMG_0487,train,A funny story,1
+train_IMG_0487_line04.png,train/IMG_0487,train,The baby smiled.,1
+train_IMG_0487_line05.png,train/IMG_0487,train,Look at this,1
+train_IMG_0487_line06.png,train/IMG_0487,train,Three blue cars,1
+train_IMG_0487_line07.png,train/IMG_0487,train,It is Dark,1
+train_IMG_0487_line08.png,train/IMG_0487,train,Hold my hand,1
+train_IMG_0487_line09.png,train/IMG_0487,train,The cake fell.,1
+train_IMG_0487_line10.png,train/IMG_0487,train,Very nice.,1
+train_IMG_0487_line11.png,train/IMG_0487,train,I like music,1
+train_IMG_0487_line12.png,train/IMG_0487,train,A tiny mouse,1
+train_IMG_0487_line13.png,train/IMG_0487,train,Please sit down,1
+train_IMG_0487_line14.png,train/IMG_0487,train,The door is locked,1
+train_IMG_0487_line15.png,train/IMG_0487,train,Ten red ballons,1
+train_IMG_0487_line16.png,train/IMG_0487,train,what a surprise,1
+train_IMG_0487_line17.png,train/IMG_0487,train,The dog is wet,1
+train_IMG_0487_line18.png,train/IMG_0487,train,keep it safe,1
+train_IMG_0487_line19.png,train/IMG_0487,train,I feel happy,1
+train_IMG_0487_line20.png,train/IMG_0487,train,The bird flew away,1
+train_IMG_0487_line21.png,train/IMG_0487,train,one more time,1
+train_IMG_0487_line22.png,train/IMG_0487,train,That looks great,1
+train_IMG_0487_line23.png,train/IMG_0487,train,We are friends,1
+train_IMG_0487_line24.png,train/IMG_0487,train,see you tomorrow,1
+train_IMG_8717_line01.png,train/IMG_8717,train,Hear loud bell,1
+train_IMG_8717_line02.png,train/IMG_8717,train,Hold my hand,1
+train_IMG_8717_line03.png,train/IMG_8717,train,kick ball far,1
+train_IMG_8717_line04.png,train/IMG_8717,train,star burns bright,1
+train_IMG_8717_line05.png,train/IMG_8717,train,Sun goes down,1
+train_IMG_8718_line01.png,train/IMG_8718,train,Look up high,1
+train_IMG_8718_line02.png,train/IMG_8718,train,Baby wants milk,1
+train_IMG_8718_line03.png,train/IMG_8718,train,Run very fast,1
+train_IMG_8718_line04.png,train/IMG_8718,train,Rain wet ground,1
+train_IMG_8718_line05.png,train/IMG_8718,train,cut sweet cake,1
+train_IMG_8718_line06.png,train/IMG_8718,train,find hidden box,1
+train_IMG_8718_line07.png,train/IMG_8718,train,white sheep jumps,1
+train_IMG_8718_line08.png,train/IMG_8718,train,Ship sails away,1
+train_IMG_8718_line09.png,train/IMG_8718,train,,1
+train_IMG_8719_line01.png,train/IMG_8719,train,Birds sing,1
+train_IMG_8719_line02.png,train/IMG_8719,train,Lost my shoe,1
+train_IMG_8719_line03.png,train/IMG_8719,train,Read good books,1
+train_IMG_8719_line04.png,train/IMG_8719,train,Drive red car,1
+train_IMG_8719_line05.png,train/IMG_8719,train,Sleep on pillow,1
+train_IMG_8719_line06.png,train/IMG_8719,train,Green grass grows,1
+train_IMG_8719_line07.png,train/IMG_8719,train,Draw small circle,1
+train_IMG_8719_line08.png,train/IMG_8719,train,Cook hot soup,1
+train_IMG_8720_line01.png,train/IMG_8720,train,Red apple falls,1
+train_IMG_8720_line02.png,train/IMG_8720,train,Jump over rock,1
+train_IMG_8720_line03.png,train/IMG_8720,train,Big dog barks,1
+train_IMG_8720_line04.png,train/IMG_8720,train,Moon shines bright,1
+train_IMG_8720_line05.png,train/IMG_8720,train,Fish swims fast,1
+train_IMG_8720_line06.png,train/IMG_8720,train,open yellow door,1
+train_IMG_8720_line07.png,train/IMG_8720,train,Sky is dark,1
+train_IMG_8720_line08.png,train/IMG_8720,train,Catch the ball,1
+train_IMG_8720_line09.png,train/IMG_8720,train,Cold water splash,1
+train_IMG_8721_line01.png,train/IMG_8721,val,The baby cries,1
+train_IMG_8721_line02.png,train/IMG_8721,val,Sit on bench,1
+train_IMG_8721_line03.png,train/IMG_8721,val,Black horse runs wild,1
+train_IMG_8721_line04.png,train/IMG_8721,val,Write letter to friend,1
+train_IMG_8721_line05.png,train/IMG_8721,val,Bright room light,1
+train_IMG_8721_line06.png,train/IMG_8721,val,Wash hands with soap,1
+train_IMG_8721_line07.png,train/IMG_8721,val,Today was fun day,1
+train_IMG_8721_line08.png,train/IMG_8721,val,,1
+train_IMG_8722_line01.png,train/IMG_8722,train,Watch movie all night,1
+train_IMG_8722_line02.png,train/IMG_8722,train,Beautiful butterfly,1
+train_IMG_8722_line03.png,train/IMG_8722,train,Left hat in car,1
+train_IMG_8722_line04.png,train/IMG_8722,train,playground full of kids,1
+train_IMG_8722_line05.png,train/IMG_8722,train,Drink water,1
+train_IMG_8722_line06.png,train/IMG_8722,train,Monkey climbs tall tree,1
+train_IMG_8722_line07.png,train/IMG_8722,train,Hear loud music,1
+train_IMG_8722_line08.png,train/IMG_8722,train,buy three apples,1
+train_IMG_8723_line01.png,train/IMG_8723,val,Cup on the desk,1
+train_IMG_8723_line02.png,train/IMG_8723,val,Baby laughs,1
+train_IMG_8723_line03.png,train/IMG_8723,val,Collect shells by ocean,1
+train_IMG_8723_line04.png,train/IMG_8723,val,Ride fast on skateboard,1
+train_IMG_8723_line05.png,train/IMG_8723,val,Door is locked,1
+train_IMG_8723_line06.png,train/IMG_8723,val,Paint big purple house,1
+train_IMG_8723_line07.png,train/IMG_8723,val,Hot soup is tasty,1
+train_IMG_8723_line08.png,train/IMG_8723,val,Help brother with homework,1
+train_IMG_8723_line09.png,train/IMG_8723,val,,1
+train_IMG_8724_line01.png,train/IMG_8724,val,Wall clocks ticks loudly,1
+train_IMG_8724_line02.png,train/IMG_8724,val,Red sticker on paper,1
+train_IMG_8724_line03.png,train/IMG_8724,val,Team wins first game,1
+train_IMG_8724_line04.png,train/IMG_8724,val,Ice cream melts fast,1
+train_IMG_8724_line05.png,train/IMG_8724,val,Saw owl in the dark,1
+train_IMG_8725_line01.png,train/IMG_8725,train,Little puppy runs fast,1
+train_IMG_8725_line02.png,train/IMG_8725,train,Plant small tree outside,1
+train_IMG_8725_line03.png,train/IMG_8725,train,Lost the blue key,1
+train_IMG_8725_line04.png,train/IMG_8725,train,Rain falls down early,1
+train_IMG_8725_line05.png,train/IMG_8725,train,Tie my own shoes,1
+train_IMG_8725_line06.png,train/IMG_8725,train,,1
+train_IMG_8726_line01.png,train/IMG_8726,train,Dropped the green pencil,1
+train_IMG_8726_line02.png,train/IMG_8726,train,Park trip on Sunday,1
+train_IMG_8726_line03.png,train/IMG_8726,train,Jacket has two packets,1
+train_IMG_8726_line04.png,train/IMG_8726,train,Yellow bus stops here,1
+train_IMG_8726_line05.png,train/IMG_8726,train,Sing loud funny songs,1
+train_IMG_8726_line06.png,train/IMG_8726,train,,1
+train_IMG_8727_line01.png,train/IMG_8727,train,forgot notebook at home,1
+train_IMG_8727_line02.png,train/IMG_8727,train,Five ducks near pond,1
+train_IMG_8727_line03.png,train/IMG_8727,train,She brushes brown hair,1
+train_IMG_8727_line04.png,train/IMG_8727,train,Teacher writes on board,1
+train_IMG_8727_line05.png,train/IMG_8727,train,I want sweet orange,1
+train_IMG_8727_line06.png,train/IMG_8727,train,stars looks very small,1
+test_IMG_0488_line01.png,test/IMG_0488,test,purple socks,1
+test_IMG_0488_line02.png,test/IMG_0488,test,The rabbit ate lettuce,1
+test_IMG_0488_line03.png,test/IMG_0488,test,Please check the mailbox,1
+test_IMG_0488_line04.png,test/IMG_0488,test,my favorite number is eight,1
+test_IMG_0488_line05.png,test/IMG_0488,test,A yellow kite flew away,1
+test_IMG_0488_line06.png,test/IMG_0488,test,The kitchen smells wonderful,1
+test_IMG_0488_line07.png,test/IMG_0488,test,We found a hidden tunnel,1
+test_IMG_0488_line08.png,test/IMG_0488,test,Turn the page slowly,1
+test_IMG_0488_line09.png,test/IMG_0488,test,There is a crack in the wall,1
+test_IMG_0488_line10.png,test/IMG_0488,test,Five ducks crossed the road,1
+test_IMG_0488_line11.png,test/IMG_0488,test,I forgot my umbrella,1
+test_IMG_0488_line12.png,test/IMG_0488,test,The sandwich has cheese,1
+test_IMG_0488_line13.png,test/IMG_0488,test,Can you hear that?,1
+test_IMG_0488_line14.png,test/IMG_0488,test,A tiny green frog,1
+test_IMG_0488_line15.png,test/IMG_0488,test,The stars disappeared at Dawn,1
+test_IMG_0488_line16.png,test/IMG_0488,test,put the keys beside the lamp,1
+test_IMG_0488_line17.png,test/IMG_0488,test,My brother built a wooden boat,1
+test_IMG_0488_line18.png,test/IMG_0488,test,The old clock stopped working,1
+test_IMG_0488_line19.png,test/IMG_0488,test,We discovered a secret garden,1
+test_IMG_0488_line20.png,test/IMG_0488,test,Tomorrow we will visit the museum,1
+test_IMG_8728_line01.png,test/IMG_8728,test,Blue kite flies high,1
+test_IMG_8728_line02.png,test/IMG_8728,test,Grandma baked bread,1
+test_IMG_8728_line03.png,test/IMG_8728,test,We build tall towers,1
+test_IMG_8728_line04.png,test/IMG_8728,test,Cat sleeps on rug,1
+test_IMG_8728_line05.png,test/IMG_8728,test,He drinks cold milk,1
+test_IMG_8728_line06.png,test/IMG_8728,test,Grass is soft green,1
+test_IMG_8729_line01.png,test/IMG_8729,test,She wore a yellow dress,1
+test_IMG_8729_line02.png,test/IMG_8729,test,He kicked the ball far away,1
+test_IMG_8729_line03.png,test/IMG_8729,test,I counted five red apples,1
+test_IMG_8729_line04.png,test/IMG_8729,test,The train arrived on time,1
+test_IMG_8729_line07.png,test/IMG_8729,test,The cookies are in the box,1
+test_IMG_8729_line08.png,test/IMG_8729,test,I drew a funny picture,1
+test_IMG_8729_line09.png,test/IMG_8729,test,The wind moves the leaves,1
+test_IMG_8729_line10.png,test/IMG_8729,test,There are six chairs here,1
+test_IMG_8729_line11.png,test/IMG_8729,test,My phone is on the table,1
+test_IMG_8729_line12.png,test/IMG_8729,test,We played outside after school,1
+test_IMG_8729_line13.png,test/IMG_8729,test,The little bird can fly,1
+test_IMG_8729_line14.png,test/IMG_8729,test,I need three more minutes,1
+test_IMG_8729_line15.png,test/IMG_8729,test,The sky looks beautiful tonight,1
+test_IMG_8729_line16.png,test/IMG_8729,test,She smiled at her friend,1
+test_IMG_8729_line17.png,test/IMG_8729,test,I learn something new today,1
+test_IMG_8730_line01.png,test/IMG_8730,test,The sun is shining today,1
+test_IMG_8730_line02.png,test/IMG_8730,test,I have a red bicycle,1
+test_IMG_8730_line03.png,test/IMG_8730,test,The dog ran across the yard,1
+test_IMG_8730_line04.png,test/IMG_8730,test,We ate pizza for dinner,1
+test_IMG_8730_line05.png,test/IMG_8730,test,My sister likes chocolate,1
+test_IMG_8730_line06.png,test/IMG_8730,test,The moon is very bright,1
+test_IMG_8730_line07.png,test/IMG_8730,test,I packed my bag for school,1
+test_IMG_8730_line08.png,test/IMG_8730,test,The bird sat on a branch,1
+test_IMG_8730_line09.png,test/IMG_8730,test,Dad made pancakes this morning,1
+test_IMG_8730_line10.png,test/IMG_8730,test,I found my lost toy,1
+test_IMG_8730_line11.png,test/IMG_8730,test,The water feels cold,1
+test_IMG_8730_line12.png,test/IMG_8730,test,We went to the beach,1
+test_IMG_8730_line13.png,test/IMG_8730,test,My shoes are under the bed,1
+test_IMG_8730_line14.png,test/IMG_8730,test,The rabbit jumped over the box,1
+test_IMG_8730_line15.png,test/IMG_8730,test,I like playing board games,1
+test_IMG_8730_line16.png,test/IMG_8730,test,The garden has many flowers,1
+test_IMG_8731_line01.png,test/IMG_8731,test,She opened the door,1
+test_IMG_8731_line02.png,test/IMG_8731,test,He has a new backpack,1
+test_IMG_8731_line03.png,test/IMG_8731,test,The fish swims in circles,1
+test_IMG_8731_line04.png,test/IMG_8731,test,I wrote a short story,1
+test_IMG_8731_line05.png,test/IMG_8731,test,We have two cats at home,1
+test_IMG_8731_line06.png,test/IMG_8731,test,The tree is very tall,1
+test_IMG_8731_line07.png,test/IMG_8731,test,I heard a strange noise,1
+test_IMG_8731_line08.png,test/IMG_8731,test,The baby is sleeping,1
+test_IMG_8731_line09.png,test/IMG_8731,test,please bring me a pencil,1
+test_IMG_8731_line10.png,test/IMG_8731,test,I love sunny days,1
+test_IMG_8731_line11.png,test/IMG_8731,test,The car stopped near the house,1
+test_IMG_8731_line12.png,test/IMG_8731,test,We saw a rainbow yesterday,1
+test_IMG_8731_line13.png,test/IMG_8731,test,my lunch is in the kitchen,1
+test_IMG_8731_line14.png,test/IMG_8731,test,The rabbit ate a carrot,1
+test_IMG_8731_line15.png,test/IMG_8731,test,I finished my book today,1
+test_IMG_8731_line16.png,test/IMG_8731,test,The room was clean and quiet,1
+test_IMG_8731_line17.png,test/IMG_8731,test,,1

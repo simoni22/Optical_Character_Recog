@@ -24,10 +24,6 @@ models_cache/
 # Debug output
 debug_output/
 
-# Generated line crops
-data/lines/
-data/real/lines/
-
 # OS / editor
 .DS_Store
 .idea/
